@@ -151,7 +151,6 @@
     .count{display:flex;justify-content:center;gap:19px;margin:23px 0}
     .count b{display:block;font-size:27px;font-weight:normal}
     .count small{font:8px Arial;letter-spacing:.12em;text-transform:uppercase}
-    #replayButton{display:none}.js #replayButton{display:inline-block}
     @media(max-height:700px){#cover .big{font-size:clamp(72px,18vh,140px);margin:16px 0 10px}#cover .btn{margin:12px 0}}
     footer{font:9px Arial;letter-spacing:.24em;margin-top:30px}
 
@@ -161,6 +160,15 @@
     }
 
     @media(prefers-reduced-motion:reduce){.bubble{animation:none}#cover{transition:none}}
+  
+    .rsvp{border:1px solid #c7c1b6;margin:24px 0 0;padding:25px 18px;background:#ffffff80;text-align:center}
+    .rsvp h2{font-size:clamp(48px,12vw,72px);margin:0 0 20px}
+    .rsvp form{text-align:left;max-width:380px;margin:auto}
+    .rsvp label,.rsvp legend{font:14px/1.6 Arial,sans-serif;color:#62574a}
+    .rsvp input:not([type=radio]),.rsvp textarea{width:100%;padding:12px;border:1px solid #c7c1b6;background:#fff;color:#37342f;font:16px/1.5 Georgia,serif;border-radius:0;margin:6px 0 15px}
+    .rsvp fieldset{border:0;padding:0;margin:0 0 18px}.rsvp fieldset label{display:block;padding:7px 0}.rsvp input[type=radio]{accent-color:#766e63;margin-right:8px}
+    .rsvp .btn{width:100%;margin:5px 0;text-align:center;background:white}.rsvp button[type=submit]{background:#62574a;color:white}
+    #rsvpStatus{font:12px/1.6 Arial,sans-serif;color:#766e63}
   </style>
 </head>
 <body>
@@ -207,7 +215,23 @@
       <footer>THIRTY • BUBBLES • BRAVADO</footer>
     </div>
 
-    <button class="btn" id="replayButton">Replay invitation</button>
+    <section class="rsvp" aria-labelledby="rsvpTitle">
+      <h2 id="rsvpTitle">Kindly RSVP</h2>
+      <form id="rsvpForm">
+        <label for="guestName">Your name</label>
+        <input id="guestName" name="guestName" placeholder="Full name" required maxlength="120" autocomplete="name">
+        <fieldset><legend>Will you be joining us?</legend>
+          <label><input type="radio" name="attendance" value="yes" required> Joyfully accepts</label>
+          <label><input type="radio" name="attendance" value="no" required> Regretfully declines</label>
+        </fieldset>
+        <label for="rsvpMessage">Your message</label>
+        <textarea id="rsvpMessage" readonly rows="5"></textarea>
+        <button class="btn" type="button" id="copyRsvp">Copy message</button>
+        <button class="btn" type="submit">Send RSVP via WhatsApp ↗</button>
+        <p id="rsvpStatus" role="status">If WhatsApp opens without your message, paste the copied message into the chat.</p>
+      <a href="https://wa.me/message/WISHD2KPHAHSF1" class="btn">Open WhatsApp manually ↗</a>
+      </form>
+    </section>
   </main>
 
   <script>
@@ -215,7 +239,6 @@
     function showInvitation(){cover.classList.add('open');cover.setAttribute('aria-hidden','true');invitation.inert=false;window.scrollTo(0,0);invitation.focus({preventScroll:true});}
     function showCover(){cover.classList.remove('open');cover.setAttribute('aria-hidden','false');invitation.inert=true;window.scrollTo(0,0);openButton.focus({preventScroll:true});}
     openButton.addEventListener('click',showInvitation);
-    document.getElementById('replayButton').addEventListener('click',showCover);
     document.documentElement.classList.add('js');showCover();
     const target = new Date('2026-12-21T18:00:00+02:00');
     function tick(){
@@ -234,6 +257,23 @@
       b.style.cssText=`width:${size}px;height:${size}px;left:${i*37%100}%;animation-delay:${-i*1.7}s;animation-duration:${12+i%8}s`;
       document.querySelector('.bubbles').append(b)
     }
+
+    const rsvpForm=document.getElementById('rsvpForm'), guestName=document.getElementById('guestName'), rsvpMessage=document.getElementById('rsvpMessage'), rsvpStatus=document.getElementById('rsvpStatus');
+    function makeRsvp(){
+      const name=guestName.value.trim() || '[Guest name]';
+      const choice=rsvpForm.querySelector('input[name="attendance"]:checked');
+      return !choice ? '' : choice.value==='yes' ? `Hi! This is ${name}. I'd love to confirm my attendance for Bubbles & Bravado on 21 December. Looking forward to celebrating with you! 🤍` : `Hi! This is ${name}. Unfortunately, I won't be able to attend Bubbles & Bravado on 21 December. Wishing you a wonderful 30th birthday and a beautiful celebration! 🤍`;
+    }
+    function refreshRsvp(){rsvpMessage.value=makeRsvp();}
+    rsvpForm.addEventListener('input',refreshRsvp);
+    function validRsvp(){guestName.setCustomValidity(guestName.value.trim()?'':'Please enter your name.');return rsvpForm.reportValidity();}
+    guestName.addEventListener('input',()=>guestName.setCustomValidity(''));
+    async function copyRsvp(){
+      refreshRsvp();
+      try{await navigator.clipboard.writeText(rsvpMessage.value);return true;}catch(e){rsvpMessage.focus();rsvpMessage.select();try{return document.execCommand('copy');}catch(e){return false;}}
+    }
+    document.getElementById('copyRsvp').addEventListener('click',async()=>{if(!validRsvp())return;rsvpStatus.textContent=await copyRsvp()?'Message copied. Paste it into WhatsApp if needed.':'Please select and copy your message manually.';});
+    rsvpForm.addEventListener('submit',async(e)=>{e.preventDefault();if(!validRsvp())return;const copied=await copyRsvp();if(!copied){rsvpStatus.textContent='Please copy your message manually, then use the WhatsApp link below.';return;}window.location.href='https://wa.me/message/WISHD2KPHAHSF1?text='+encodeURIComponent(rsvpMessage.value);});
   </script>
 </body>
 </html>
