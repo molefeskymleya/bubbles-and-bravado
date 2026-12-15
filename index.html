@@ -226,10 +226,8 @@
         </fieldset>
         <label for="rsvpMessage">Your message</label>
         <textarea id="rsvpMessage" readonly rows="5"></textarea>
-        <button class="btn" type="button" id="copyRsvp">Copy message</button>
         <button class="btn" type="submit">Send RSVP via WhatsApp ↗</button>
-        <p id="rsvpStatus" role="status">If WhatsApp opens without your message, paste the copied message into the chat.</p>
-      <a href="https://wa.me/message/WISHD2KPHAHSF1" class="btn">Open WhatsApp manually ↗</a>
+        <p id="rsvpStatus" role="status">WhatsApp will open with your message ready to send.</p>
       </form>
     </section>
   </main>
@@ -268,12 +266,12 @@
     rsvpForm.addEventListener('input',refreshRsvp);
     function validRsvp(){guestName.setCustomValidity(guestName.value.trim()?'':'Please enter your name.');return rsvpForm.reportValidity();}
     guestName.addEventListener('input',()=>guestName.setCustomValidity(''));
-    async function copyRsvp(){
+    rsvpForm.addEventListener('submit',(e)=>{
+      e.preventDefault();
+      if(!validRsvp())return;
       refreshRsvp();
-      try{await navigator.clipboard.writeText(rsvpMessage.value);return true;}catch(e){rsvpMessage.focus();rsvpMessage.select();try{return document.execCommand('copy');}catch(e){return false;}}
-    }
-    document.getElementById('copyRsvp').addEventListener('click',async()=>{if(!validRsvp())return;rsvpStatus.textContent=await copyRsvp()?'Message copied. Paste it into WhatsApp if needed.':'Please select and copy your message manually.';});
-    rsvpForm.addEventListener('submit',async(e)=>{e.preventDefault();if(!validRsvp())return;const copied=await copyRsvp();if(!copied){rsvpStatus.textContent='Please copy your message manually, then use the WhatsApp link below.';return;}window.location.href='https://wa.me/message/WISHD2KPHAHSF1?text='+encodeURIComponent(rsvpMessage.value);});
+      window.location.href='https://wa.me/263786513526?text='+encodeURIComponent(rsvpMessage.value);
+    });
   </script>
 </body>
 </html>
