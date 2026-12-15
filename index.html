@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f5f3ef">
+  <title>Bubbles &amp; Bravado | Dré turns 30</title>
+  <meta name="description" content="30 for 30. Bubbles &amp; Bravado, an all-white birthday affair celebrating Dré.">
+  <meta property="og:title" content="Bubbles &amp; Bravado | 30 for 30">
+  <meta property="og:description" content="An all-white affair celebrating Dré. Tap to unveil your invitation.">
+  <meta property="og:type" content="website">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Corinthia:wght@400;700&family=Imperial+Script&family=Cormorant+Garamond:wght@400;500;600&display=swap');
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      background:#eeece7;
+      color:#37342f;
+      font-family:"Cormorant Garamond", Georgia, serif;
+      text-align:center;
+    }
+    button,a{-webkit-tap-highlight-color:transparent}
+    button{cursor:pointer;font:inherit}
+
+    #cover{
+      position:fixed;
+      inset:0;
+      z-index:5;
+      background:radial-gradient(ellipse at 35% 15%,white,#e2dfd8);
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      transition:opacity .9s,transform .9s;
+      padding:24px;
+    }
+    #cover{display:none}
+    .js #cover{display:flex}
+    .js #cover.open{visibility:hidden;transition:opacity .9s,transform .9s,visibility 0s .9s}
+    #cover.open{opacity:0;transform:scale(1.1);pointer-events:none}
+
+    .eyebrow{
+      font:500 10px Arial,sans-serif;
+      letter-spacing:.34em;
+      text-transform:uppercase;
+    }
+
+    .affair-line{
+      font:500 10px Arial,sans-serif;
+      text-transform:uppercase;
+      letter-spacing:.28em;
+      word-spacing:.5em;
+      line-height:1.9;
+    }
+
+    .big{
+      font-size:clamp(100px,40vw,220px);
+      line-height:.78;
+      letter-spacing:-.09em;
+      font-weight:normal;
+      margin:35px 0 20px;
+      color:#fff;
+      text-shadow:1px 2px 2px #bcb7ae,0 10px 35px #b9b4ab;
+    }
+    .for{font-style:italic;font-size:25px}
+
+    .btn{
+      display:inline-block;
+      border:1px solid #a8a197;
+      background:transparent;
+      color:#37342f;
+      padding:15px 24px;
+      text-decoration:none;
+      font:10px Arial,sans-serif;
+      letter-spacing:.22em;
+      text-transform:uppercase;
+      margin:20px 0;
+    }
+
+    main{
+      max-width:530px;
+      margin:auto;
+      background:linear-gradient(135deg,#fff,#f4f2ed 60%,#fff);
+      min-height:100svh;
+      padding:42px 24px;
+      position:relative;
+      overflow:hidden;
+    }
+    main>*:not(.bubbles){position:relative;z-index:1}
+    .frame{border:1px solid #c7c1b6;padding:45px 15px 30px}
+    .rule{width:50px;height:1px;background:#aaa296;margin:28px auto}
+
+    h1{
+      margin:28px 0 8px;
+      font-weight:normal;
+      line-height:1.02;
+      letter-spacing:0;
+      color:#2f2a25;
+      text-shadow:0 2px 0 #ffffff, 0 10px 24px rgba(189,182,171,.32);
+    }
+    h1 .word{
+      display:block;
+      font-family:"Imperial Script","Corinthia",cursive;
+      font-size:clamp(64px,16vw,100px);
+    }
+    h1 .amp{
+      display:block;
+      font-family:"Corinthia",cursive;
+      font-size:clamp(52px,13vw,82px);
+      line-height:1;
+      margin:.02em 0 .08em;
+    }
+
+    h2{
+      font-family:"Imperial Script","Corinthia",cursive;
+      font-size:clamp(88px,20vw,128px);
+      line-height:1.05;
+      font-weight:400;
+      letter-spacing:0;
+      margin:4px 0 -4px;
+      color:#2e2924;
+      text-shadow:0 2px 0 #ffffff, 0 10px 22px rgba(189,182,171,.28);
+    }
+
+    .signature{
+      font-family:"Corinthia",cursive;
+      font-size:36px;
+      font-style:italic;
+      letter-spacing:.03em;
+      color:#766e63;
+      margin-top:2px;
+    }
+
+    .date{font-size:28px;margin:12px 0}
+    .details{font:14px/1.8 Arial,sans-serif;letter-spacing:.04em}
+    .white{font-size:35px;letter-spacing:.18em;margin:12px 0 8px;padding-left:.18em}
+    .swatch{margin:20px auto 0;width:40px;height:40px;border:1px solid #c7c1b6;background:white;border-radius:50%;box-shadow:0 4px 15px #d7d2c8}
+
+    .bubbles{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+    .bubble{
+      position:absolute;
+      bottom:-120px;
+      border:1px solid #d4cfc4;
+      border-radius:50%;
+      background:radial-gradient(circle at 28% 22%,white,transparent 30%,#d1c9b82a 78%,#fff);
+      animation:float 13s linear infinite;
+    }
+    @keyframes float{to{transform:translate(30px,-1500px)}}
+
+    .count{display:flex;justify-content:center;gap:19px;margin:23px 0}
+    .count b{display:block;font-size:27px;font-weight:normal}
+    .count small{font:8px Arial;letter-spacing:.12em;text-transform:uppercase}
+    #replayButton{display:none}.js #replayButton{display:inline-block}
+    @media(max-height:700px){#cover .big{font-size:clamp(72px,18vh,140px);margin:16px 0 10px}#cover .btn{margin:12px 0}}
+    footer{font:9px Arial;letter-spacing:.24em;margin-top:30px}
+
+    @media (max-width:420px){
+      .affair-line{letter-spacing:.22em;word-spacing:.35em}
+      .frame{padding:40px 12px 26px}
+    }
+
+    @media(prefers-reduced-motion:reduce){.bubble{animation:none}#cover{transition:none}}
+  </style>
+</head>
+<body>
+  <div id="cover" aria-hidden="true">
+    <div class="affair-line">AN &nbsp; ALL WHITE &nbsp; AFFAIR</div>
+    <div class="big">30</div>
+    <div class="for">for</div>
+    <div class="big">30</div>
+    <button class="btn" id="openButton">Open invitation ↗</button>
+  </div>
+
+  <main id="invitation" tabindex="-1">
+    <div class="bubbles" aria-hidden="true"></div>
+    <div class="frame">
+      <div class="eyebrow">30 FOR 30</div><div class="affair-line">AN &nbsp; ALL WHITE &nbsp; AFFAIR</div>
+
+      <h1>
+        <span class="word">Bubbles</span>
+        <span class="amp">&amp;</span>
+        <span class="word">Bravado</span>
+      </h1>
+
+      <div class="rule"></div>
+      <div class="eyebrow">Celebrating</div>
+      <h2>Dré</h2>
+      <div class="signature">Tino the Stylist</div>
+
+      <div class="rule"></div>
+      <div class="eyebrow">Monday</div>
+      <div class="date">21 December 2026</div>
+      <div class="details">6:00 PM<br>22 Dunstable Circle<br>Harare, Zimbabwe</div>
+
+      <a class="btn" href="https://www.google.com/maps/search/?api=1&query=22+Dunstable+Circle+Harare+Zimbabwe" target="_blank" rel="noopener">View directions ↗</a>
+
+      <div class="rule"></div>
+      <div class="eyebrow">Dress code</div>
+      <div class="white">ALL WHITE</div>
+      <div class="swatch"></div>
+
+      <div class="rule"></div>
+      <div class="eyebrow" id="counttitle">The countdown</div>
+      <div class="count" id="count"></div>
+
+      <footer>THIRTY • BUBBLES • BRAVADO</footer>
+    </div>
+
+    <button class="btn" id="replayButton">Replay invitation</button>
+  </main>
+
+  <script>
+    const cover=document.getElementById('cover'), invitation=document.getElementById('invitation'), openButton=document.getElementById('openButton');
+    function showInvitation(){cover.classList.add('open');cover.setAttribute('aria-hidden','true');invitation.inert=false;window.scrollTo(0,0);invitation.focus({preventScroll:true});}
+    function showCover(){cover.classList.remove('open');cover.setAttribute('aria-hidden','false');invitation.inert=true;window.scrollTo(0,0);openButton.focus({preventScroll:true});}
+    openButton.addEventListener('click',showInvitation);
+    document.getElementById('replayButton').addEventListener('click',showCover);
+    document.documentElement.classList.add('js');showCover();
+    const target = new Date('2026-12-21T18:00:00+02:00');
+    function tick(){
+      let s = Math.max(0, Math.floor((target - Date.now()) / 1000));
+      const vals = [Math.floor(s/86400), Math.floor(s/3600)%24, Math.floor(s/60)%60, s%60];
+      document.getElementById('count').innerHTML = vals.map((v,i)=>'<div><b>'+String(v).padStart(2,'0')+'</b><small>'+['Days','Hours','Mins','Secs'][i]+'</small></div>').join('');
+      if(!s) document.getElementById('counttitle').textContent = 'The celebration date has arrived';
+    }
+    tick();
+    setInterval(tick,1000);
+
+    for(let i=0;i<15;i++){
+      let b=document.createElement('span');
+      b.className='bubble';
+      let size=15+(i*29%75);
+      b.style.cssText=`width:${size}px;height:${size}px;left:${i*37%100}%;animation-delay:${-i*1.7}s;animation-duration:${12+i%8}s`;
+      document.querySelector('.bubbles').append(b)
+    }
+  </script>
+</body>
+</html>
