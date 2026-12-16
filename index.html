@@ -7,7 +7,7 @@
   <title>Bubbles &amp; Bravado | Dré turns 30</title>
   <meta name="description" content="30 for 30. Bubbles &amp; Bravado, an all-white birthday affair celebrating Dré.">
   <meta property="og:title" content="Bubbles &amp; Bravado | 30 for 30">
-  <meta property="og:description" content="An all-white affair celebrating Dré. Tap to unveil your invitation.">
+  <meta property="og:description" content="An all-white affair celebrating Dré on 24 December 2026. Tap to unveil your invitation.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://molefeskymleya.github.io/bubbles-and-bravado/envelope.jpg">
   <meta property="og:image:width" content="1206">
@@ -172,7 +172,22 @@
     .rsvp input:not([type=radio]),.rsvp textarea{width:100%;padding:12px;border:1px solid #c7c1b6;background:#fff;color:#37342f;font:16px/1.5 Georgia,serif;border-radius:0;margin:6px 0 15px}
     .rsvp fieldset{border:0;padding:0;margin:0 0 18px}.rsvp fieldset label{display:block;padding:7px 0}.rsvp input[type=radio]{accent-color:#766e63;margin-right:8px}
     .rsvp .btn{width:100%;margin:5px 0;text-align:center;background:white}.rsvp button[type=submit]{background:#62574a;color:white}
+    [hidden]{display:none!important}
+    #eventNote{font-size:19px;line-height:1.4;margin:16px 0;color:#62574a}
     #rsvpStatus{font:12px/1.6 Arial,sans-serif;color:#766e63}
+
+    .btn,.rsvp .btn,.rsvp button[type=submit]{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;background:#37342f;color:#fff;border:1px solid #37342f;font:500 10px/1.5 Arial,sans-serif;letter-spacing:.18em;padding:14px 18px;transition:background .2s,box-shadow .2s;text-decoration:none}
+    .btn svg{width:17px;height:17px;flex:none}
+    .btn:hover{background:#51483d;box-shadow:0 3px 12px #37342f22}
+    .btn:focus-visible{outline:2px solid #9c8561;outline-offset:3px}
+    #enquiries{margin-top:14px}
+    .bubbles{position:fixed;inset:0;max-width:530px;margin:auto;z-index:0}
+    .bubble{bottom:-35px;border:1px solid #b9955366;background:radial-gradient(circle at 27% 23%,#fff 0%,#fff9 14%,transparent 35%,#e4c78b22 68%,#bd965b66 90%,#fff9 98%);box-shadow:inset 0 -1px 2px #c3a27333;animation:champagneRise linear infinite;will-change:transform,opacity}
+    .bubble.micro{border-width:.5px;background:#e2c99a55;box-shadow:none}
+    @keyframes champagneRise{0%{transform:translate3d(0,0,0);opacity:0}10%{opacity:.8}85%{opacity:.65}100%{transform:translate3d(var(--drift),calc(-100vh - 70px),0);opacity:0}}
+    @keyframes revealLine{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}
+    main.revealing .reveal-line{animation:revealLine .65s ease-out both;animation-delay:var(--reveal-delay)}
+    @media(prefers-reduced-motion:reduce){.bubble{animation:none;display:none}main.revealing .reveal-line{animation:none}}
   </style>
 </head>
 <body>
@@ -181,7 +196,7 @@
     <div class="big">30</div>
     <div class="for">for</div>
     <div class="big">30</div>
-    <button class="btn" id="openButton">Open invitation ↗</button>
+    <button class="btn" id="openButton"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h20v14H2z M2 5l10 8 10-8"/></svg><span>Open invitation</span></button>
   </div>
 
   <main id="invitation" tabindex="-1">
@@ -201,11 +216,11 @@
       <div class="signature">Tino the Stylist</div>
 
       <div class="rule"></div>
-      <div class="eyebrow">Monday</div>
-      <div class="date">21 December 2026</div>
+      <div class="eyebrow">Thursday</div>
+      <div class="date">24 December 2026</div>
       <div class="details">6:00 PM<br>22 Dunstable Circle<br>Harare, Zimbabwe</div>
 
-      <a class="btn" href="https://www.google.com/maps/search/?api=1&query=22+Dunstable+Circle+Harare+Zimbabwe" target="_blank" rel="noopener">View directions ↗</a>
+      <a id="directions" class="btn" href="https://www.google.com/maps/search/?api=1&query=22+Dunstable+Circle+Harare+Zimbabwe" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span>View directions</span></a>
 
       <div class="rule"></div>
       <div class="eyebrow">Dress code</div>
@@ -215,6 +230,7 @@
       <div class="rule"></div>
       <div class="eyebrow" id="counttitle">The countdown</div>
       <div class="count" id="count"></div>
+      <p id="eventNote" hidden></p>
 
       <footer>THIRTY • BUBBLES • BRAVADO</footer>
     </div>
@@ -228,43 +244,65 @@
           <label><input type="radio" name="attendance" value="yes" required> Joyfully accepts</label>
           <label><input type="radio" name="attendance" value="no" required> Regretfully declines</label>
         </fieldset>
+        <label for="extraMessage">Additional message or questions (optional)</label>
+        <textarea id="extraMessage" rows="3" maxlength="500" placeholder="Birthday wishes, questions or anything else you would like us to know..."></textarea>
         <label for="rsvpMessage">Your message</label>
         <textarea id="rsvpMessage" readonly rows="5"></textarea>
-        <button class="btn" type="submit">Send RSVP via WhatsApp ↗</button>
+        <button class="btn" type="submit"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a9 9 0 0 1-9 9 10 10 0 0 1-4-.9L3 21l1.4-5A9 9 0 1 1 21 11.5Z"/><path d="M8 12h8M8 8h5"/></svg><span>Send RSVP via WhatsApp</span></button>
         <p id="rsvpStatus" role="status">WhatsApp will open with your message ready to send.</p>
       </form>
+      <p id="rsvpClosed" hidden>RSVPs are now closed.</p>
+      <a href="https://wa.me/263786513526" class="btn" id="enquiries"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a9 9 0 0 1-9 9 10 10 0 0 1-4-.9L3 21l1.4-5A9 9 0 1 1 21 11.5Z"/><path d="M8 12h8M8 8h5"/></svg><span>Questions or enquiries</span></a>
     </section>
   </main>
 
   <script>
     const cover=document.getElementById('cover'), invitation=document.getElementById('invitation'), openButton=document.getElementById('openButton');
-    function showInvitation(){cover.classList.add('open');cover.setAttribute('aria-hidden','true');invitation.inert=false;window.scrollTo(0,0);invitation.focus({preventScroll:true});}
+    function showInvitation(){invitation.classList.add('revealing');cover.classList.add('open');cover.setAttribute('aria-hidden','true');invitation.inert=false;window.scrollTo(0,0);invitation.focus({preventScroll:true});}
     function showCover(){cover.classList.remove('open');cover.setAttribute('aria-hidden','false');invitation.inert=true;window.scrollTo(0,0);openButton.focus({preventScroll:true});}
     openButton.addEventListener('click',showInvitation);
     document.documentElement.classList.add('js');showCover();
-    const target = new Date('2026-12-21T18:00:00+02:00');
-    function tick(){
-      let s = Math.max(0, Math.floor((target - Date.now()) / 1000));
-      const vals = [Math.floor(s/86400), Math.floor(s/3600)%24, Math.floor(s/60)%60, s%60];
-      document.getElementById('count').innerHTML = vals.map((v,i)=>'<div><b>'+String(v).padStart(2,'0')+'</b><small>'+['Days','Hours','Mins','Secs'][i]+'</small></div>').join('');
-      if(!s) document.getElementById('counttitle').textContent = 'The celebration date has arrived';
+    const target = new Date('2026-12-24T18:00:00+02:00');
+    const end = new Date('2026-12-25T18:00:00+02:00');
+    function tick(now=Date.now()){
+      const started=now>=target.getTime(), ended=now>=end.getTime();
+      const title=document.getElementById('counttitle'), count=document.getElementById('count'), note=document.getElementById('eventNote');
+      document.getElementById('rsvpForm').hidden=started;
+      document.getElementById('rsvpClosed').hidden=!started;
+      document.getElementById('directions').hidden=ended;
+      count.hidden=ended;
+      note.hidden=!started;
+      title.textContent=ended?'Until the next toast...':started?'Let the celebration begin!':'The countdown';
+      note.textContent=ended?'The celebration has come to an end, but the memories live on. Thank you for celebrating 30 for 30. 🤍':'The celebration has been underway for';
+      if(ended){count.innerHTML='';return;}
+      const s=started?Math.floor((now-target)/1000):Math.ceil((target-now)/1000);
+      const vals=started?[Math.floor(s/3600),Math.floor(s/60)%60,s%60]:[Math.floor(s/86400),Math.floor(s/3600)%24,Math.floor(s/60)%60,s%60];
+      const labels=started?['Hours','Mins','Secs']:['Days','Hours','Mins','Secs'];
+      count.innerHTML=vals.map((v,i)=>'<div><b>'+String(v).padStart(2,'0')+'</b><small>'+labels[i]+'</small></div>').join('');
     }
     tick();
     setInterval(tick,1000);
 
-    for(let i=0;i<15;i++){
-      let b=document.createElement('span');
-      b.className='bubble';
-      let size=15+(i*29%75);
-      b.style.cssText=`width:${size}px;height:${size}px;left:${i*37%100}%;animation-delay:${-i*1.7}s;animation-duration:${12+i%8}s`;
-      document.querySelector('.bubbles').append(b)
+    const revealItems=invitation.querySelectorAll('.frame > :not(h1), .frame h1 > span, .rsvp');
+    revealItems.forEach((el,i)=>{el.classList.add('reveal-line');el.style.setProperty('--reveal-delay',`${.18+Math.min(i,12)*.12}s`);});
+    const bubbles=document.querySelector('.bubbles');
+    for(let i=0;i<150;i++){
+      const b=document.createElement('span');
+      const micro=i<105;
+      const size=micro?1.5+(i*7%5)*.7:i%11===0?16+(i%12):4+(i*7%9);
+      const left=i%2===0?2+(i*13%24):74+(i*7%24);
+      b.className='bubble'+(micro?' micro':'');
+      b.style.cssText=`width:${size}px;height:${size}px;left:${left}%;animation-delay:${-i*1.37}s;animation-duration:${5+i%15}s;--drift:${(i%2?1:-1)*(4+i%18)}px`;
+      bubbles.appendChild(b);
     }
 
     const rsvpForm=document.getElementById('rsvpForm'), guestName=document.getElementById('guestName'), rsvpMessage=document.getElementById('rsvpMessage'), rsvpStatus=document.getElementById('rsvpStatus');
     function makeRsvp(){
       const name=guestName.value.trim() || '[Guest name]';
       const choice=rsvpForm.querySelector('input[name="attendance"]:checked');
-      return !choice ? '' : choice.value==='yes' ? `Hi! This is ${name}. I'd love to confirm my attendance for Bubbles & Bravado on 21 December. Looking forward to celebrating with you! 🤍` : `Hi! This is ${name}. Unfortunately, I won't be able to attend Bubbles & Bravado on 21 December. Wishing you a wonderful 30th birthday and a beautiful celebration! 🤍`;
+      const message = !choice ? '' : choice.value==='yes' ? `Hi! This is ${name}. I'd love to confirm my attendance for Bubbles & Bravado on 24 December. Looking forward to celebrating with you! 🤍` : `Hi! This is ${name}. Unfortunately, I won't be able to attend Bubbles & Bravado on 24 December. Wishing you a wonderful 30th birthday and a beautiful celebration! 🤍`;
+      const extra=document.getElementById('extraMessage').value.trim();
+      return message && extra ? message+'\n\nAdditional message: '+extra : message;
     }
     function refreshRsvp(){rsvpMessage.value=makeRsvp();}
     rsvpForm.addEventListener('input',refreshRsvp);
@@ -272,6 +310,7 @@
     guestName.addEventListener('input',()=>guestName.setCustomValidity(''));
     rsvpForm.addEventListener('submit',(e)=>{
       e.preventDefault();
+      if(Date.now()>=target.getTime()){tick();return;}
       if(!validRsvp())return;
       refreshRsvp();
       window.location.href='https://wa.me/263786513526?text='+encodeURIComponent(rsvpMessage.value);
