@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#f5f3ef">
   <title>Bubbles &amp; Bravado | Dré turns 30</title>
-  <meta name="description" content="30 for 30. Bubbles &amp; Bravado, an all-white birthday affair celebrating Dré.">
-  <meta property="og:title" content="Bubbles &amp; Bravado | 30 for 30">
-  <meta property="og:description" content="An all-white affair celebrating Dré on 24 December 2026. Tap to unveil your invitation.">
+  <meta name="description" content="30 for 30. One Last Dinner. Bubbles &amp; Bravado, an all-white birthday affair celebrating Dré on 31 December 2026.">
+  <meta property="og:title" content="Bubbles &amp; Bravado | 30 for 30 · One Last Dinner">
+  <meta property="og:description" content="One Last Dinner. An all-white affair celebrating Dré on 31 December 2026. Tap to unveil your invitation.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://molefeskymleya.github.io/bubbles-and-bravado/envelope.jpg">
   <meta property="og:image:width" content="1206">
@@ -188,6 +188,14 @@
     @keyframes revealLine{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}
     main.revealing .reveal-line{animation:revealLine .65s ease-out both;animation-delay:var(--reveal-delay)}
     @media(prefers-reduced-motion:reduce){.bubble{animation:none;display:none}main.revealing .reveal-line{animation:none}}
+    .dinner{font-family:"Cormorant Garamond",Georgia,serif;font-size:30px;font-style:italic;line-height:1.2;letter-spacing:.035em;color:#62574a;margin:9px 0 14px}
+    .cover-dinner{margin:3px 0 0;font-size:clamp(25px,7vw,37px)}
+    #cover{overflow-y:auto}
+    .rsvp .plus-one{border-top:1px solid #c7c1b6;border-bottom:1px solid #c7c1b6;padding:16px 0 8px;margin:10px 0 20px}
+    .plus-title{font-family:"Cormorant Garamond",Georgia,serif;font-size:25px;font-style:italic;text-align:center;margin:0 0 12px;color:#62574a}
+    .plus-one fieldset{margin-bottom:10px}
+    .plus-one input[type=radio]{accent-color:#766e63}
+    @media(max-height:740px){#cover .big{font-size:clamp(65px,17vh,138px);margin:15px 0 10px}#cover .btn{margin:12px 0}}
   </style>
 </head>
 <body>
@@ -196,13 +204,16 @@
     <div class="big">30</div>
     <div class="for">for</div>
     <div class="big">30</div>
+    <div class="dinner cover-dinner">One Last Dinner</div>
     <button class="btn" id="openButton"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h20v14H2z M2 5l10 8 10-8"/></svg><span>Open invitation</span></button>
   </div>
 
   <main id="invitation" tabindex="-1">
     <div class="bubbles" aria-hidden="true"></div>
     <div class="frame">
-      <div class="eyebrow">30 FOR 30</div><div class="affair-line">AN &nbsp; ALL WHITE &nbsp; AFFAIR</div>
+      <div class="eyebrow">30 FOR 30</div>
+      <div class="dinner">One Last Dinner</div>
+      <div class="affair-line">AN &nbsp; ALL WHITE &nbsp; AFFAIR</div>
 
       <h1>
         <span class="word">Bubbles</span>
@@ -217,7 +228,7 @@
 
       <div class="rule"></div>
       <div class="eyebrow">Thursday</div>
-      <div class="date">24 December 2026</div>
+      <div class="date">31 December 2026</div>
       <div class="details">6:00 PM<br>22 Dunstable Circle<br>Harare, Zimbabwe</div>
 
       <a id="directions" class="btn" href="https://www.google.com/maps/search/?api=1&query=22+Dunstable+Circle+Harare+Zimbabwe" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span>View directions</span></a>
@@ -246,6 +257,19 @@
         </fieldset>
         <label for="extraMessage">Additional message or questions (optional)</label>
         <textarea id="extraMessage" rows="3" maxlength="500" placeholder="Birthday wishes, questions or anything else you would like us to know..."></textarea>
+        <div id="plusOneSection" class="plus-one" hidden>
+          <div class="plus-title">Your plus one</div>
+          <fieldset><legend>Will you be bringing a plus one?</legend>
+            <label><input type="radio" name="plusOne" value="no" checked> Just me</label>
+            <label><input type="radio" name="plusOne" value="yes"> I'll bring a plus one</label>
+          </fieldset>
+          <div id="plusOneDetails" hidden>
+            <label for="plusOneName">Your plus one's full name</label>
+            <input id="plusOneName" name="plusOneName" maxlength="120" placeholder="Full name of your guest" autocomplete="off" disabled>
+            <label for="plusOneNotes">Additional information about your plus one (optional)</label>
+            <textarea id="plusOneNotes" rows="3" maxlength="500" placeholder="Anything we should know about your guest" disabled></textarea>
+          </div>
+        </div>
         <label for="rsvpMessage">Your message</label>
         <textarea id="rsvpMessage" readonly rows="5"></textarea>
         <button class="btn" type="submit"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a9 9 0 0 1-9 9 10 10 0 0 1-4-.9L3 21l1.4-5A9 9 0 1 1 21 11.5Z"/><path d="M8 12h8M8 8h5"/></svg><span>Send RSVP via WhatsApp</span></button>
@@ -262,8 +286,8 @@
     function showCover(){cover.classList.remove('open');cover.setAttribute('aria-hidden','false');invitation.inert=true;window.scrollTo(0,0);openButton.focus({preventScroll:true});}
     openButton.addEventListener('click',showInvitation);
     document.documentElement.classList.add('js');showCover();
-    const target = new Date('2026-12-24T18:00:00+02:00');
-    const end = new Date('2026-12-25T18:00:00+02:00');
+    const target = new Date('2026-12-31T18:00:00+02:00');
+    const end = new Date('2027-01-01T18:00:00+02:00');
     function tick(now=Date.now()){
       const started=now>=target.getTime(), ended=now>=end.getTime();
       const title=document.getElementById('counttitle'), count=document.getElementById('count'), note=document.getElementById('eventNote');
@@ -300,14 +324,42 @@
     function makeRsvp(){
       const name=guestName.value.trim() || '[Guest name]';
       const choice=rsvpForm.querySelector('input[name="attendance"]:checked');
-      const message = !choice ? '' : choice.value==='yes' ? `Hi! This is ${name}. I'd love to confirm my attendance for Bubbles & Bravado on 24 December. Looking forward to celebrating with you! 🤍` : `Hi! This is ${name}. Unfortunately, I won't be able to attend Bubbles & Bravado on 24 December. Wishing you a wonderful 30th birthday and a beautiful celebration! 🤍`;
+      const message = !choice ? '' : choice.value==='yes' ? `Hi! This is ${name}. I'd love to confirm my attendance for Bubbles & Bravado on 31 December. Looking forward to celebrating with you! 🤍` : `Hi! This is ${name}. Unfortunately, I won't be able to attend Bubbles & Bravado on 31 December. Wishing you a wonderful 30th birthday and a beautiful celebration! 🤍`;
+      if(!message)return '';
       const extra=document.getElementById('extraMessage').value.trim();
-      return message && extra ? message+'\n\nAdditional message: '+extra : message;
+      const bringing=choice.value==='yes' && rsvpForm.querySelector('input[name="plusOne"]:checked')?.value==='yes';
+      const plusName=document.getElementById('plusOneName').value.trim();
+      const plusNotes=document.getElementById('plusOneNotes').value.trim();
+      let result=message;
+      if(choice.value==='yes')result+='\n\nPlus one: '+(bringing?'Yes':'No');
+      if(bringing){
+        result+='\nPlus-one name: '+(plusName||'[Guest name]');
+        if(plusNotes)result+='\nPlus-one information: '+plusNotes;
+      }
+      if(extra)result+='\n\nAdditional message: '+extra;
+      return result;
     }
-    function refreshRsvp(){rsvpMessage.value=makeRsvp();}
+    function refreshRsvp(){
+      const attending=rsvpForm.querySelector('input[name="attendance"]:checked')?.value==='yes';
+      const bringing=attending && rsvpForm.querySelector('input[name="plusOne"]:checked')?.value==='yes';
+      document.getElementById('plusOneSection').hidden=!attending;
+      document.getElementById('plusOneDetails').hidden=!bringing;
+      const plusName=document.getElementById('plusOneName');
+      plusName.disabled=!bringing;
+      plusName.required=bringing;
+      plusName.setCustomValidity('');
+      document.getElementById('plusOneNotes').disabled=!bringing;
+      rsvpMessage.value=makeRsvp();
+    }
     rsvpForm.addEventListener('input',refreshRsvp);
-    function validRsvp(){guestName.setCustomValidity(guestName.value.trim()?'':'Please enter your name.');return rsvpForm.reportValidity();}
+    function validRsvp(){
+      guestName.setCustomValidity(guestName.value.trim()?'':'Please enter your name.');
+      const plusName=document.getElementById('plusOneName');
+      plusName.setCustomValidity(!plusName.disabled&&!plusName.value.trim()?'Please enter your plus one’s name.':'');
+      return rsvpForm.reportValidity();
+    }
     guestName.addEventListener('input',()=>guestName.setCustomValidity(''));
+    refreshRsvp();
     rsvpForm.addEventListener('submit',(e)=>{
       e.preventDefault();
       if(Date.now()>=target.getTime()){tick();return;}
@@ -318,3 +370,4 @@
   </script>
 </body>
 </html>
+
